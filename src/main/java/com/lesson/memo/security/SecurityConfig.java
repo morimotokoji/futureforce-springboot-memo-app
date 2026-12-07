@@ -29,7 +29,7 @@ public class SecurityConfig {
 					.loginPage("/admin/signin")
 					.loginProcessingUrl("/admin/signin")
 					.usernameParameter("email")
-					.passwordParameter("password")//ここがぬけていた
+					.passwordParameter("password")
 					.defaultSuccessUrl("/memos", true)
 					.failureUrl("/admin/signin?error")
 					.permitAll()

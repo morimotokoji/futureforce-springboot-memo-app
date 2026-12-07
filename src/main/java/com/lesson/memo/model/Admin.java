@@ -11,6 +11,7 @@ import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -39,6 +40,7 @@ public class Admin {
 	
 	@NotBlank(message = "パスワードを入力してください")
 	@Column(nullable = false)
+	@Size(min = 8)
 	private String password;
 	
 	@DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")

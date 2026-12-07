@@ -1,56 +1,59 @@
 <!DOCTYPE html>
 <html xmlns:th="http://thymeleaf.org">
+
 <head>
-<meta charset="UTF-8">
-<title>登録者管理</title>
-<link rel="stylesheet" th:href="@{/css/style.css}">
-<link rel="stylesheet" href="https://googleapis.com">
-<link rel="stylesheet" href="https://jsdelivr.net">
+	<meta charset="UTF-8">
+	<title>登録者管理</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
 </head>
+
 <body>
-	<div class="container" style="max-width: 500px; margin-top: 50px">
+	<div class="container" style="margin-top: 50px">
 		<div class="header">
-			<hi class="app-title">登録者管理</hi>
+			<h1 class="app-title">管理者管理</h1>
 		</div>
-		
+
 		<div class="note-form-card">
 			<form th:action="@{/admin/signup}" th:object="${admin}" method="post">
 				<div class="form-group">
 					<label for="lastName">姓</label>
 					<input type="text" id="lastName" th:field="*{lastName}" placeholder="例：山田">
 					<p th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}" class="error-message"></p>
-					
-					<div class="form-group">
-						<label for="firstName">名</label>
-						<input type="text" id="firstName" th:field="*{firstName}" placeholder="例：太郎">
-						<p th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}" class="error-message"></p>
-					</div>
-					
-					<div class="form-group">
-						<label for="email">メールアドレス</label>
-						<input type="email" id="email" th:field="*{email}" placeholder="example@test.com">
-						<p th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error-message"></p>
-						<p th:if="${emailError}" th:text="${emailError}" class="error-message"></p>
-					</div>
-					
-					<div class="form-group">
-						<label for="password">パスワード</label>
-						<input type="password" id="password" th:field="*{password}">
-						<p th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="error-message"></p>
-					</div>
-					
-					<div class="form-footer">
-						<a th:href="@{/admin/signin}" class="btn btn-outline">
-							<i class="ri-login-box-line"></i>ログイン画面へ
-						</a>
-						<button type="submit" class="btn btn-primary">
-							<i class="ri-user-add-line"></i>登録する
-						</button>
-					</div>
+				</div>
+
+				<div class="form-group">
+					<label for="firstName">名</label>
+					<input type="text" id="firstName" th:field="*{firstName}" placeholder="例：太郎">
+					<p th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}" class="error-message"></p>
+				</div>
+
+				<div class="form-group">
+					<label for="email">メールアドレス</label>
+					<input type="email" id="email" th:field="*{email}" placeholder="example@test.com">
+					<p th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error-message"></p>
+					<p th:if="${emailError}" th:text="${emailError}" class="error-message"></p>
+				</div>
+
+				<div class="form-group">
+					<label for="password">パスワード</label>
+					<input type="password" id="password" th:field="*{password}">
+					<p th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="error-message"></p>
+				</div>
+
+				<div class="form-footer">
+					<a th:href="@{/admin/signin}" class="btn btn-outline">
+						<i class="ri-login-box-line"></i>ログイン画面へ
+					</a>
+					<button type="submit" class="btn btn-primary">
+						<i class="ri-user-add-line"></i>登録する
+					</button>
 				</div>
 			</form>
 		</div>
-		</div>
+	</div>
 	</div>
 </body>
+
 </html>
